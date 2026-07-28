@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { profile, socials } from "@/lib/config";
 import { SocialIcon } from "@/components/SocialIcon";
@@ -9,6 +9,7 @@ import { TrackedLink } from "@/components/TrackedLink";
 
 export function Hero({ latestVideoId }: { latestVideoId: string | null }) {
   const ref = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
   const translateY = useTransform(scrollYProgress, [0, 1], [0, 60]);
@@ -16,13 +17,28 @@ export function Hero({ latestVideoId }: { latestVideoId: string | null }) {
   // Handmatig vastgepinde video (config) wint altijd van de automatische nieuwste vlog.
   const videoId = profile.pinnedVideoId ?? latestVideoId;
 
+  // YouTube pauzeert autoplay-video's soms zelf (bv. buiten beeld tijdens scrollen).
+  // Forceer daarom continu doorspelen via de player-postMessage-API.
+  useEffect(() => {
+    if (!videoId) return;
+    const post = (func: string) => {
+      iframeRef.current?.contentWindow?.postMessage(
+        JSON.stringify({ event: "command", func, args: [] }),
+        "https://www.youtube-nocookie.com"
+      );
+    };
+    const interval = setInterval(() => post("playVideo"), 1500);
+    return () => clearInterval(interval);
+  }, [videoId]);
+
   return (
     <div ref={ref} className="relative h-[50vh] min-h-[380px] w-full overflow-hidden md:h-[72vh]">
       <motion.div style={{ scale, y: translateY }} className="absolute inset-0">
         {videoId ? (
           <iframe
+            ref={iframeRef}
             className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2"
-            src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&showinfo=0`}
+            src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&showinfo=0&enablejsapi=1`}
             title="Video van Enzo Knol"
             allow="autoplay; encrypted-media"
             aria-hidden

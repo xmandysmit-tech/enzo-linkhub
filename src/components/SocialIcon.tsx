@@ -25,13 +25,9 @@ export function SocialIcon({ icon, className }: { icon: SocialLink["icon"]; clas
     case "youtubePlay":
       return (
         <svg {...common} strokeWidth={1.4}>
-          <path d="M4.2 11.5C4.2 8 6.3 5.3 9 5.3c1.1 0 1.6 1.8 3 1.8s1.9-1.8 3-1.8c2.7 0 4.8 2.7 4.8 6.2 0 3.5-1.9 6.2-4.2 6.2-1.6 0-2-1.7-3.6-1.7s-2 1.7-3.6 1.7c-2.3 0-4.2-2.7-4.2-6.2Z" />
-          <rect x="6.3" y="10.5" width="4" height="1.6" rx="0.5" />
-          <rect x="7.5" y="9.3" width="1.6" height="4" rx="0.5" />
-          <circle cx="15.8" cy="9.4" r=".85" />
-          <circle cx="17.5" cy="11.3" r=".85" />
-          <circle cx="15.8" cy="13.2" r=".85" />
-          <circle cx="14.1" cy="11.3" r=".85" />
+          <path d="M7.2 6.5h9.6C19.1 6.5 21 8.4 21 10.7v2.1c0 2.3-1.9 4.2-4.2 4.2-1.4 0-2-1.7-3.7-1.7h-2.2c-1.7 0-2.3 1.7-3.7 1.7C4.9 17 3 15.1 3 12.8v-2.1C3 8.4 4.9 6.5 7.2 6.5Z" />
+          <circle cx="8.7" cy="11.7" r="1.6" />
+          <path d="M15.3 9.7v4M13.3 11.7h4" />
         </svg>
       );
     case "instagram":
