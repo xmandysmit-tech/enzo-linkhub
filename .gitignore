@@ -34,3 +34,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ruwe bronfoto's (grote bestanden, alleen public/images/* hoort in de repo)
+/Linktree Enzo/
