@@ -66,15 +66,16 @@ export const projects: ProjectCard[] = [
     image: "/images/knoldex-live.jpg",
     size: "lg",
   },
-  {
-    id: "kp-active",
-    label: "KP Active",
-    sublabel: "Designed to move. Made to empower.",
-    italicSublabel: true,
-    url: "https://knolpower.nl/collections/kp-active",
-    // Foto volgt nog (wordt nog vervangen) — laat leeg tot de definitieve foto er is.
-    size: "md",
-  },
+  // KP Active: bewust nog niet live — pas terugzetten zodra de definitieve foto er is.
+  // {
+  //   id: "kp-active",
+  //   label: "KP Active",
+  //   sublabel: "Designed to move. Made to empower.",
+  //   italicSublabel: true,
+  //   url: "https://knolpower.nl/collections/kp-active",
+  //   image: "/images/kp-active.jpg",
+  //   size: "md",
+  // },
   {
     id: "focusdrink",
     label: "Focus Drink",
