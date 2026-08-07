@@ -68,9 +68,9 @@ export const projects: ProjectCard[] = [
   {
     id: "kp-active",
     label: "KP Active",
-    sublabel: "Sportswear collectie",
+    sublabel: "activewear designed to move with you.",
     url: "https://knolpower.nl/collections/kp-active",
-    // Foto volgt nog — laat leeg tot die er is, kaart toont dan een rode gradient placeholder.
+    // Foto volgt nog (wordt nog vervangen) — laat leeg tot de definitieve foto er is.
     size: "md",
   },
   {
