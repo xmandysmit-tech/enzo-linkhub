@@ -5,7 +5,7 @@ export type SocialLink = {
   id: string;
   label: string;
   url: string;
-  icon: "youtube" | "instagram" | "tiktok" | "snapchat" | "youtubePlay";
+  icon: "youtube" | "instagram" | "tiktok" | "snapchat" | "youtubePlay" | "podcast";
 };
 
 export type ProjectCard = {
@@ -45,6 +45,7 @@ export const socials: SocialLink[] = [
   { id: "tiktok", label: "TikTok", url: "https://www.tiktok.com/@enzoknol?lang=nl-nl", icon: "tiktok" },
   { id: "snapchat", label: "Snapchat", url: "https://www.snapchat.com/add/enzoknol", icon: "snapchat" },
   { id: "youtube-game", label: "YouTube Gaming", url: "https://www.youtube.com/@EnzoKnol2/videos", icon: "youtubePlay" },
+  { id: "de-bennies", label: "De Bennies", url: "https://podimo.nl/debennies", icon: "podcast" },
 ];
 
 export const projects: ProjectCard[] = [
@@ -65,11 +66,11 @@ export const projects: ProjectCard[] = [
     size: "lg",
   },
   {
-    id: "de-bennies",
-    label: "De Bennies",
-    sublabel: "Luister hier onze podcast",
-    url: "https://podimo.nl/debennies",
-    image: "/images/de-bennies.png",
+    id: "kp-active",
+    label: "KP Active",
+    sublabel: "Sportswear collectie",
+    url: "https://knolpower.nl/collections/kp-active",
+    // Foto volgt nog — laat leeg tot die er is, kaart toont dan een rode gradient placeholder.
     size: "md",
   },
   {
