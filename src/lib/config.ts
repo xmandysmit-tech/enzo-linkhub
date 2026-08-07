@@ -12,6 +12,7 @@ export type ProjectCard = {
   id: string;
   label: string;
   sublabel?: string;
+  italicSublabel?: boolean;
   url: string;
   image?: string;
   size: "lg" | "md" | "sm";
@@ -68,7 +69,8 @@ export const projects: ProjectCard[] = [
   {
     id: "kp-active",
     label: "KP Active",
-    sublabel: "activewear designed to move with you.",
+    sublabel: "Designed to move. Made to empower.",
+    italicSublabel: true,
     url: "https://knolpower.nl/collections/kp-active",
     // Foto volgt nog (wordt nog vervangen) — laat leeg tot de definitieve foto er is.
     size: "md",

@@ -57,7 +57,9 @@ export function ProjectGrid() {
                   {p.label}
                 </div>
                 {p.sublabel && p.size !== "sm" && (
-                  <div className="mt-0.5 text-xs text-ink-soft">{p.sublabel}</div>
+                  <div className={cn("mt-0.5 text-xs text-ink-soft", p.italicSublabel && "italic")}>
+                    {p.sublabel}
+                  </div>
                 )}
               </div>
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink/10 text-ink backdrop-blur transition-colors group-hover:bg-red group-hover:text-ink">
