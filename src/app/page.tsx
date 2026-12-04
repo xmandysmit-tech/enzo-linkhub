@@ -1,5 +1,5 @@
 import { Hero } from "@/components/Hero";
-import { CampaignCard } from "@/components/CampaignCard";
+import { CampaignCards } from "@/components/CampaignCard";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { ContactCard } from "@/components/ContactCard";
 import { LegalFooter } from "@/components/LegalFooter";
@@ -19,7 +19,7 @@ export default async function Home() {
         <div className="flex flex-col gap-10 px-5 pb-4 pt-2 sm:px-8">
           <section>
             <SectionLabel>Uitgelicht</SectionLabel>
-            <CampaignCard />
+            <CampaignCards />
           </section>
 
           <section>

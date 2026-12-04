@@ -19,6 +19,7 @@ export type ProjectCard = {
 };
 
 export type Campaign = {
+  id: string;
   active: boolean;
   eyebrow: string;
   title: string;
@@ -26,6 +27,8 @@ export type Campaign = {
   ctaLabel: string;
   url: string;
   image: string;
+  video?: string; // speelt vanzelf af zonder geluid; image is dan de stilstaande voorvertoning
+  disclosure?: string; // kleine reclamevermelding, bv. "Samenwerking"
   endsAt?: string; // ISO date — campagne verdwijnt automatisch na dit moment
 };
 
@@ -86,18 +89,34 @@ export const projects: ProjectCard[] = [
   },
 ];
 
-// Zet active op false zodra er geen lopende actie is — de kaart verdwijnt dan automatisch.
-// Zet hier straks de echte titel/tekst/beeld/link/einddatum in.
-export const campaign: Campaign = {
-  active: true,
-  eyebrow: "Nieuw",
-  title: "Nieuw! KnolDex Acryl Cases",
-  description:
-    "Bewaar, bescherm en presenteer je favoriete items met de nieuwe Acryl Cases van KnolDex! 🔥",
-  ctaLabel: "Shop nu",
-  url: "https://knoldex.nl",
-  image: "/images/knoldex-acryl-cases.jpg",
-};
+// Uitgelichte kaarten, in deze volgorde van boven naar beneden.
+// Zet active op false (of vul endsAt in) om een kaart te laten verdwijnen.
+export const campaigns: Campaign[] = [
+  {
+    id: "dobble",
+    active: true,
+    eyebrow: "Actie",
+    title: "Bestel Dobble hier!",
+    description: "En krijg t/m 31 december de Dobble handschoenen er gratis bij.",
+    ctaLabel: "Bestel nu",
+    url: "https://partner.bol.com/c/ShvPQhIHh",
+    image: "/images/dobble-poster.jpg",
+    video: "/videos/dobble.mp4",
+    disclosure: "Samenwerking",
+    // Einddatum volgt, bijvoorbeeld: endsAt: "2026-12-31T23:59:59+01:00",
+  },
+  {
+    id: "knoldex-acryl-cases",
+    active: false,
+    eyebrow: "Nieuw",
+    title: "Nieuw! KnolDex Acryl Cases",
+    description:
+      "Bewaar, bescherm en presenteer je favoriete items met de nieuwe Acryl Cases van KnolDex! 🔥",
+    ctaLabel: "Shop nu",
+    url: "https://knoldex.nl",
+    image: "/images/knoldex-acryl-cases.jpg",
+  },
+];
 
 export const contact = {
   label: "Zakelijk contact",
